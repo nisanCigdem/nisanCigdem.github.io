@@ -3,111 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nisan Çiğdem Yıldız | Game Designer</title>
-  <meta name="description" content="Game design portfolio of Nisan Çiğdem Yıldız: Ms. Boom, Highway Hypnosis and ANTIVIRUN.">
+  <title>Music | Nisan Çiğdem Yıldız</title>
+  <meta name="description" content="Game music and original releases by Nisan Çiğdem Yıldız, published on Spotify as Disposable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
+      font-family: "Work Sans", system-ui, sans-serif;
+      font-size: 1.05rem;
       line-height: 1.6;
-      color: #e9ebf2;
-      background: #12141c;
+      color: #fbeee4;
+      background: #240c2e;
     }
-    header, main, footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-    header { padding-top: 72px; }
-    h1 { font-size: 2.8rem; line-height: 1.15; margin: 0 0 12px; }
-    h2 { font-size: 1.8rem; margin: 0 0 4px; }
-    a { color: #ff8a80; }
-    a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-    .project {
-      background: #1c1f2b;
-      border: 1px solid #323748;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 40px;
-    }
-    .project img {
-      display: block;
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-    }
-    .content { padding: 24px; }
-    .facts { color: #aab1c5; margin-top: 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-    .button {
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+    .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 24px 0; }
+    nav a { font-weight: 600; text-decoration: none; padding: 4px 0; border-bottom: 3px solid transparent; }
+    nav a:hover, nav a[aria-current] { border-color: #ffd84d; }
+    h1, h2 { font-family: "Pixelify Sans", system-ui, sans-serif; line-height: 1.05; margin: 0; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
+    h2 { font-size: 2rem; }
+    .intro { padding: 48px 0 64px; }
+    .intro p { max-width: 36em; margin: 20px 0 0; }
+    .spotify {
       display: inline-block;
-      padding: 10px 18px;
-      border: 2px solid #ff8a80;
-      border-radius: 8px;
+      margin-top: 28px;
+      padding: 10px 20px;
       font-weight: 600;
       text-decoration: none;
+      color: #240c2e;
+      background: #ffd84d;
     }
-    .primary { background: #ff8a80; color: #12141c; }
+    .spotify:hover { text-decoration: underline; }
+    .releases { background: #4a0f22; padding: 64px 0; }
+    .releases .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; }
+    .releases p { margin: 6px 0 16px; }
+    .releases > .wrap > section { min-width: 0; }
+    iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+    footer { padding: 48px 0; }
+    @media (max-width: 800px) {
+      .releases .wrap { grid-template-columns: 1fr; }
+      .intro { padding: 24px 0 48px; }
+      .releases { padding: 48px 0; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Nisan Çiğdem Yıldız</h1>
-    <p>Digital Game Design student at Istanbul Bilgi University, with a minor in Computer Science.</p>
-    <div class="links">
-      <a class="button" href="https://nisancigdem.itch.io">itch.io</a>
-      <a class="button" href="https://github.com/nisanCigdem">GitHub</a>
+  <header class="wrap">
+    <nav aria-label="Main menu">
+      <a href="index.html">Games</a>
+      <a href="music.html" aria-current="page">Music</a>
+      <a href="https://nisancigdem.itch.io">itch.io</a>
+      <a href="https://github.com/nisanCigdem">GitHub</a>
+    </nav>
+    <div class="intro">
+      <h1>Music</h1>
+      <p>Alongside designing games, I compose music for them. I also play guitar and write my own songs, which I release on Spotify under the name Disposable.</p>
+      <a class="spotify" href="https://open.spotify.com/artist/37HY4sw3TXQ0oOYxCGjxZQ">Open Disposable on Spotify</a>
     </div>
   </header>
 
-  <main>
-
-    <section class="project">
-      <img src="https://img.itch.zone/aW1nLzI5NzM4MTcwLnBuZw==/original/W%2BsTFq.png" alt="Ms. Boom cover image">
-      <div class="content">
-        <h2>Ms. Boom</h2>
-        <p class="facts">Solo project | Unity 6 | Turn-based tactical puzzle | Browser</p>
-        <p>Guide a VIP through a minefield while managing a limited gold budget. Soldiers and specialists help you find and defuse bombs, but playing safe always has a price. The game has 12 levels and a step-by-step guided tutorial.</p>
-        <div class="links">
-          <a class="button primary" href="https://nisancigdem.itch.io/msboom">Play in browser</a>
-          <a class="button" href="https://www.youtube.com/watch?v=l960nnNQ7g0">Watch video</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="project">
-      <img src="https://img.itch.zone/aW1nLzMyODYxNTAyLmpwZw==/original/jBSYlM.jpg" alt="Highway Hypnosis cover image">
-      <div class="content">
-        <h2>Highway Hypnosis</h2>
-        <p class="facts">Unity | Pixel-art arcade driving | Browser</p>
-        <p>An endless driving game about divided attention. Dodge traffic across five lanes while solving phone patterns to refuel. Close dodges build your combo rank, and every glance at the phone takes your eyes off the road.</p>
-        <p class="facts">Warning: contains flashing lights and screen shake.</p>
-        <div class="links">
-          <a class="button primary" href="https://nisancigdem.itch.io/highway-hypnosis">Play in browser</a>
-          <a class="button" href="https://www.youtube.com/watch?v=K_vxu2PO0PM">Watch video</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="project">
-      <img src="https://img.itch.zone/aW1nLzMzNDY1NzkzLnBuZw==/original/861hWg.png" alt="ANTIVIRUN cover image">
-      <div class="content">
-        <h2>ANTIVIRUN</h2>
-        <p class="facts">Unity 6 | First-person endless runner | Browser</p>
-        <p>A lane-based runner set inside a dreamy, broken old computer. Jump and slide past obstacles, shoot viruses and collect power-ups while your speed keeps rising.</p>
-        <div class="links">
-          <a class="button primary" href="https://nisancigdem.itch.io/antivirun">Play in browser</a>
-        </div>
-      </div>
-    </section>
-
+  <main class="releases">
+    <div class="wrap">
+      <section>
+        <h2>Gone Out</h2>
+        <p>Album, 2026, 8 songs</p>
+        <iframe title="Gone Out on Spotify" src="https://open.spotify.com/embed/album/6RWWff7YLwFWWYLKSVuarH" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </section>
+      <section>
+        <h2>Triple Language</h2>
+        <p>EP, 2024, 4 songs</p>
+        <iframe title="Triple Language on Spotify" src="https://open.spotify.com/embed/album/2OkPWwQMVsW8dq3reBkrmR" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </section>
+      <section>
+        <h2>Booster</h2>
+        <p>Single, 2025</p>
+        <iframe title="Booster on Spotify" src="https://open.spotify.com/embed/album/5WUbyKYAAsnU1u22a46Eum" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </section>
+      <section>
+        <h2>Exile The Spearman</h2>
+        <p>Single, 2024, 2 songs</p>
+        <iframe title="Exile The Spearman on Spotify" src="https://open.spotify.com/embed/album/3GXglzO4Qxabu2pFGbqxZS" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p class="facts">Code for these games was written with AI assistance.</p>
-  </footer>
+  <footer class="wrap"><a href="index.html">See my games</a></footer>
 
 </body>
 </html>
