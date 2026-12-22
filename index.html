@@ -4,32 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nisan Çiğdem Yıldız | Game Designer</title>
-  <meta name="description" content="Game design portfolio of Nisan Çiğdem Yıldız.">
+  <meta name="description" content="Game design portfolio of Nisan Çiğdem Yıldız: Ms. Boom, Highway Hypnosis and ANTIVIRUN.">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, sans-serif;
       line-height: 1.6;
-      color: #1d2430;
-      background: #f7f8fa;
+      color: #e9ebf2;
+      background: #12141c;
     }
     header, main, footer {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 32px 20px;
+      padding: 40px 20px;
     }
-    h1 { font-size: 2.4rem; line-height: 1.2; margin: 0 0 8px; }
-    h2 { margin-top: 0; }
-    a { color: #1f5fbf; }
+    header { padding-top: 72px; }
+    h1 { font-size: 2.8rem; line-height: 1.15; margin: 0 0 12px; }
+    h2 { font-size: 1.8rem; margin: 0 0 4px; }
+    a { color: #ff8a80; }
+    a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
     .project {
-      background: #ffffff;
-      border: 1px solid #dde1e8;
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 32px;
+      background: #1c1f2b;
+      border: 1px solid #323748;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 40px;
     }
-    .facts { color: #566072; }
+    .project img {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+    }
+    .content { padding: 24px; }
+    .facts { color: #aab1c5; margin-top: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 2px solid #ff8a80;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .primary { background: #ff8a80; color: #12141c; }
   </style>
 </head>
 <body>
@@ -37,26 +56,57 @@
   <header>
     <h1>Nisan Çiğdem Yıldız</h1>
     <p>Digital Game Design student at Istanbul Bilgi University, with a minor in Computer Science.</p>
+    <div class="links">
+      <a class="button" href="https://nisancigdem.itch.io">itch.io</a>
+      <a class="button" href="https://github.com/nisanCigdem">GitHub</a>
+    </div>
   </header>
 
   <main>
 
     <section class="project">
-      <h2>Ms Boom</h2>
-      <p class="facts">Solo project | Unity 6 | Tactical puzzle</p>
-      <p>A tactical puzzle game that combines minesweeper-style deduction with escorting a VIP. It includes a guided tutorial with more than 20 steps and a 12-level progression plan.</p>
+      <img src="https://img.itch.zone/aW1nLzI5NzM4MTcwLnBuZw==/original/W%2BsTFq.png" alt="Ms. Boom cover image">
+      <div class="content">
+        <h2>Ms. Boom</h2>
+        <p class="facts">Solo project | Unity 6 | Turn-based tactical puzzle | Browser</p>
+        <p>Guide a VIP through a minefield while managing a limited gold budget. Soldiers and specialists help you find and defuse bombs, but playing safe always has a price. The game has 12 levels and a step-by-step guided tutorial.</p>
+        <div class="links">
+          <a class="button primary" href="https://nisancigdem.itch.io/msboom">Play in browser</a>
+          <a class="button" href="https://www.youtube.com/watch?v=l960nnNQ7g0">Watch video</a>
+        </div>
+      </div>
     </section>
 
     <section class="project">
-      <h2>ANTIVIRUN</h2>
-      <p class="facts">Unity 6 | First-person endless runner | Browser game</p>
-      <p>A lane-based parkour runner where players dodge obstacles, shoot enemies and build combos as the speed gradually increases.</p>
+      <img src="https://img.itch.zone/aW1nLzMyODYxNTAyLmpwZw==/original/jBSYlM.jpg" alt="Highway Hypnosis cover image">
+      <div class="content">
+        <h2>Highway Hypnosis</h2>
+        <p class="facts">Unity | Pixel-art arcade driving | Browser</p>
+        <p>An endless driving game about divided attention. Dodge traffic across five lanes while solving phone patterns to refuel. Close dodges build your combo rank, and every glance at the phone takes your eyes off the road.</p>
+        <p class="facts">Warning: contains flashing lights and screen shake.</p>
+        <div class="links">
+          <a class="button primary" href="https://nisancigdem.itch.io/highway-hypnosis">Play in browser</a>
+          <a class="button" href="https://www.youtube.com/watch?v=K_vxu2PO0PM">Watch video</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="project">
+      <img src="https://img.itch.zone/aW1nLzMzNDY1NzkzLnBuZw==/original/861hWg.png" alt="ANTIVIRUN cover image">
+      <div class="content">
+        <h2>ANTIVIRUN</h2>
+        <p class="facts">Unity 6 | First-person endless runner | Browser</p>
+        <p>A lane-based runner set inside a dreamy, broken old computer. Jump and slide past obstacles, shoot viruses and collect power-ups while your speed keeps rising.</p>
+        <div class="links">
+          <a class="button primary" href="https://nisancigdem.itch.io/antivirun">Play in browser</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
   <footer>
-    <p><a href="https://github.com/nisanCigdem">GitHub</a></p>
+    <p class="facts">Code for these games was written with AI assistance.</p>
   </footer>
 
 </body>
