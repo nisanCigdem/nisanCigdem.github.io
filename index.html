@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- THIS FILE: index.html (games) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,248 +8,409 @@
   <meta name="description" content="Game design portfolio of Nisan Çiğdem Yıldız: Ms. Boom, Highway Hypnosis and ANTIVIRUN.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      overflow-x: hidden;
       font-family: "Work Sans", system-ui, sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       line-height: 1.6;
-      color: #fbeee4;
-      background: #240c2e;
+      color: #fff3ea;
+      background: #1b0a30;
     }
     a { color: inherit; }
+    img, iframe { display: block; width: 100%; border: 0; }
     :focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
-    .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+    h1, h2, h3 { font-family: "Jersey 15", system-ui, sans-serif; font-weight: 400; line-height: 1; margin: 0; }
+    h2 { font-size: clamp(3rem, 7vw, 4.8rem); }
+    h3 { font-size: 1.9rem; margin-bottom: 10px; }
+    p { margin: 14px 0 0; }
+    ul { margin: 0; padding-left: 1.15em; }
+    li + li { margin-top: 8px; }
 
-    /* Top menu */
+    /* Header */
+    header { position: relative; z-index: 5; width: min(1040px, 100% - 40px); margin: 0 auto; }
     nav { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 24px 0; }
     nav a { font-weight: 600; text-decoration: none; padding: 4px 0; border-bottom: 3px solid transparent; }
     nav a:hover, nav a[aria-current] { border-color: #ffd84d; }
+    .intro { padding: 72px 0 24px; }
+    h1 { font-size: clamp(3.6rem, 11vw, 8rem); line-height: .9; }
+    .intro p { max-width: 34em; margin-top: 24px; font-size: 1.15rem; }
 
-    /* Intro and minefield */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 312px;
-      gap: 56px;
-      align-items: center;
-      padding: 48px 0 88px;
-    }
-    h1, h2 { font-family: "Pixelify Sans", system-ui, sans-serif; line-height: 1.05; margin: 0; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
-    .hero p { max-width: 32em; margin: 20px 0 0; }
-    .field { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-    .field button {
-      aspect-ratio: 1;
-      padding: 0;
-      font: 600 1.35rem "Pixelify Sans", system-ui, sans-serif;
-      color: #240c2e;
-      background: #14b4f0;
-      border: 0;
-      border-bottom: 5px solid #0b78b8;
-      cursor: pointer;
-    }
-    .field button:hover { background: #55cdf8; }
-    .field button.open { background: #fbeee4; border-bottom-color: #fbeee4; cursor: default; }
-    .field button.bomb { background: #ff5a5f; border-bottom-color: #ff5a5f; }
-    .status { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: .95rem; }
-    .status button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+    /* Every game sits on its own scene. Scenes overlap and fade into each other. */
+    .game { position: relative; padding: 220px 0 330px; }
+    .scene { position: absolute; left: 0; right: 0; top: -460px; bottom: 0; overflow: hidden; }
+    .fade { -webkit-mask-image: linear-gradient(transparent, #000 450px); mask-image: linear-gradient(transparent, #000 450px); }
+    .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+    .content { position: relative; z-index: 2; width: min(1040px, 100% - 40px); margin: 0 auto; display: grid; gap: 32px; }
+    .panel { background: var(--panel); color: var(--ink); border: var(--frame); }
+    .top { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+    .top > div, .details { padding: 32px; }
+    .top img { height: 100%; min-height: 100%; object-fit: cover; }
+    .kind { font-weight: 600; margin-top: 8px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .buttons a { padding: 11px 22px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--on-accent); }
+    .buttons a:hover { text-decoration: underline; }
+    .video iframe { aspect-ratio: 16 / 9; height: auto; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+    .made { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid currentColor; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .shots img { border: var(--frame); }
 
-    /* Games: each one uses colors from its own cover */
-    .game { background: var(--back); color: var(--ink); }
-    .game .wrap {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 48px;
-      align-items: center;
-      padding: 72px 0;
-    }
-    .game:nth-of-type(even) .cover { order: 2; }
-    .boom { --back: #14b4f0; --ink: #240c2e; --button: #240c2e; --button-text: #ffffff; }
-    .highway { --back: #4a0f22; --ink: #ffe9e2; --button: #ff7566; --button-text: #2c0713; }
-    .virus { --back: #58c22e; --ink: #0c2408; --button: #0c2408; --button-text: #ffffff; }
-    .cover { display: block; border: 6px solid var(--ink); }
-    .cover img { display: block; width: 100%; height: auto; }
-    h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
-    .facts { font-weight: 600; margin: 10px 0 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .links a {
-      padding: 10px 20px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 3px solid var(--button);
-    }
-    .links a:first-child { background: var(--button); color: var(--button-text); }
-    .links a:hover { text-decoration: underline; }
+    .boom { --panel: #241038; --ink: #fff3ea; --frame: 3px solid #a48fc4; --accent: #ffd23c; --on-accent: #241038; }
+    .highway { --panel: #1d0716; --ink: #ffe8e0; --frame: 3px solid #ff5f6b; --accent: #ff7a5c; --on-accent: #1d0716; }
 
-    footer { padding: 48px 0; }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+    /* ANTIVIRUN: old desktop windows */
+    .virus { --panel: #ece9d8; --ink: #16181d; --accent: #2f7d1f; --on-accent: #ffffff; padding-bottom: 300px; }
+    .virus .panel { border: 3px solid #0b51d0; border-top: 0; border-radius: 9px 9px 0 0; box-shadow: 0 10px 30px rgba(0, 25, 80, .3); }
+    .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 0 -3px; padding: 7px 8px 7px 14px;
+      font-size: .95rem; font-weight: 600; color: #ffffff;
+      background: linear-gradient(#3f8cf3, #0b57de 18%, #0a50d2 80%, #0840ab);
+      border-radius: 9px 9px 0 0;
+    }
+    .bar i { display: grid; place-items: center; width: 24px; height: 24px; font: 700 1rem/1 "Work Sans", sans-serif; background: #d9482b; border: 1px solid #ffffff; border-radius: 4px; }
+    .virus .buttons a { border-radius: 5px; }
+    .error { position: absolute; z-index: 1; width: 270px; }
+    .error p { margin: 0; padding: 18px 16px; font-size: .95rem; }
+    .clouds { background: linear-gradient(#2a62d8, #5c9bf0 45%, #b9dcfb 82%); }
+    .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 560px; }
+    .lines { position: absolute; inset: 0; background: repeating-linear-gradient(rgba(0, 15, 60, .09) 0 2px, transparent 2px 5px); }
+
+    /* Footer as a taskbar */
+    footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: stretch; background: linear-gradient(#3c80ec, #1b58d6 14%, #1a50c6 86%, #123a94); }
+    footer a { padding: 12px 22px; font-weight: 600; color: #ffffff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer a:first-child { background: linear-gradient(#4a9f3c, #2f7d1f 25%, #2a701b); border-radius: 0 12px 12px 0; }
 
     @media (max-width: 800px) {
-      .hero, .game .wrap { grid-template-columns: 1fr; gap: 32px; }
-      .hero { padding: 24px 0 64px; }
-      .game .wrap { padding: 48px 0; }
-      .game:nth-of-type(even) .cover { order: 0; }
-      .play { max-width: 312px; }
+      .intro { padding: 40px 0 0; }
+      .game { padding: 170px 0 330px; }
+      .top, .details { grid-template-columns: 1fr; }
+      .top > div, .details { padding: 22px; }
+      .shots { grid-template-columns: 1fr; }
+      .error { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 
-  <header class="wrap">
+  <header>
     <nav aria-label="Main menu">
       <a href="index.html" aria-current="page">Games</a>
       <a href="music.html">Music</a>
       <a href="https://nisancigdem.itch.io">itch.io</a>
       <a href="https://github.com/nisanCigdem">GitHub</a>
     </nav>
-    <div class="hero">
-      <div>
-        <h1>Nisan Çiğdem Yıldız</h1>
-        <p>I design and build games in Unity. I'm a Digital Game Design student at Istanbul Bilgi University, with a minor in Computer Science.</p>
-      </div>
-      <div class="play">
-        <div class="field" id="field" role="group" aria-label="Small minefield game"></div>
-        <div class="status">
-          <span id="message" role="status">Five bombs. Open the rest.</span>
-          <button type="button" id="restart">Restart</button>
-        </div>
-      </div>
+    <div class="intro">
+      <h1>Nisan Çiğdem Yıldız</h1>
+      <p>I design and build games in Unity. I'm a Digital Game Design student at Istanbul Bilgi University, with a minor in Computer Science.</p>
     </div>
   </header>
 
   <main>
-    <section class="game boom">
-      <div class="wrap">
-        <a class="cover" href="https://nisancigdem.itch.io/msboom"><img src="https://img.itch.zone/aW1nLzI5NzM4MTcwLnBuZw==/original/W%2BsTFq.png" alt="Ms. Boom: pixel portrait of a woman in sunglasses next to a black bomb"></a>
-        <div>
-          <h2>Ms. Boom</h2>
-          <p class="facts">Tactical puzzle, Unity 6, solo project</p>
-          <p>Guide a VIP through a minefield on a limited gold budget. Soldiers and specialists help you find and defuse bombs, but playing safe always has a price. 12 levels, with a step-by-step guided tutorial.</p>
-          <div class="links">
-            <a href="https://nisancigdem.itch.io/msboom">Play in browser</a>
-            <a href="https://www.youtube.com/watch?v=l960nnNQ7g0">Watch video</a>
+
+    <!-- MS. BOOM -->
+    <section class="game boom" id="ms-boom">
+      <div class="scene" aria-hidden="true">
+        <canvas id="sky"></canvas>
+        <canvas id="grass"></canvas>
+      </div>
+      <div class="content">
+        <div class="panel top">
+          <img src="https://img.itch.zone/aW1nLzI5NzM4MTcwLnBuZw==/original/W%2BsTFq.png" alt="Ms. Boom cover: pixel portrait of a woman in sunglasses next to a black bomb">
+          <div>
+            <h2>Ms. Boom</h2>
+            <p class="kind">Turn-based tactical puzzle</p>
+            <p>A VIP has to cross a minefield, and you have to get her there alive. Find the bombs, clear a path and build a bridge one tile at a time before your gold runs out.</p>
+            <div class="buttons"><a href="https://nisancigdem.itch.io/msboom">Play in browser</a></div>
+          </div>
+        </div>
+        <div class="panel video">
+          <iframe src="https://www.youtube.com/embed/l960nnNQ7g0" title="Ms. Boom gameplay video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="panel details">
+          <div>
+            <h3>How it plays</h3>
+            <p>Soldiers walk onto the field to scan for bombs and defuse them, at the risk of being lost. Specialists cost more but work from safety: they scan tiles on demand, reveal bombs before the level starts or disarm them remotely.</p>
+            <p>Every purchase comes out of the same gold you need for the bridge, so each level asks how much certainty is worth.</p>
+          </div>
+          <div>
+            <h3>Design highlights</h3>
+            <ul>
+              <li>Minesweeper-style deduction combined with an escort mission</li>
+              <li>12 levels with larger fields and tighter budgets</li>
+              <li>A shop between levels, where characters can be bought and sold</li>
+              <li>A guided tutorial of more than 20 steps that reacts to what happens with the bombs</li>
+            </ul>
+          </div>
+          <p class="made">Solo project, made in Unity 6 with AI-assisted code.</p>
+        </div>
+        <div class="shots">
+          <img loading="lazy" src="https://img.itch.zone/aW1hZ2UvNDk2ODgyMS8yOTczODM3Mi5wbmc=/original/nNW7QE.png" alt="Level 1: a small grass field floating in a sunset sky">
+          <img loading="lazy" src="https://img.itch.zone/aW1hZ2UvNDk2ODgyMS8yOTczODM3MC5wbmc=/original/sMetbt.png" alt="A wooden bridge being built across the minefield">
+          <img loading="lazy" src="https://img.itch.zone/aW1hZ2UvNDk2ODgyMS8yOTczODM3My5wbmc=/original/mnkFJc.png" alt="The shop screen with six characters and their prices">
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHWAY HYPNOSIS -->
+    <section class="game highway" id="highway-hypnosis">
+      <div class="scene fade" aria-hidden="true"><canvas id="trip"></canvas></div>
+      <div class="content">
+        <div class="panel top">
+          <img src="https://img.itch.zone/aW1nLzMyODYxNTAyLmpwZw==/original/jBSYlM.jpg" alt="Highway Hypnosis cover: a car on a winding road between two reaching hands">
+          <div>
+            <h2>Highway Hypnosis</h2>
+            <p class="kind">Endless arcade driving</p>
+            <p>Your fuel is dropping and the only way to refill it is on your phone. Steer with one hand, unlock patterns with the other, and try not to look away from the road for too long.</p>
+            <div class="buttons"><a href="https://nisancigdem.itch.io/highway-hypnosis">Play in browser</a></div>
+          </div>
+        </div>
+        <div class="panel video">
+          <iframe src="https://www.youtube.com/embed/K_vxu2PO0PM" title="Highway Hypnosis gameplay video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="panel details">
+          <div>
+            <h3>How it plays</h3>
+            <p>Traffic comes down five lanes and keeps getting faster. Beside the road, a phone shows a pattern to repeat. Each correct pattern refuels the car, but every second spent on it is a second without watching traffic.</p>
+            <p>Dodging at the last moment raises your combo, so the safest way to drive is never the best way to score.</p>
+          </div>
+          <div>
+            <h3>Design highlights</h3>
+            <ul>
+              <li>Two tasks at once: divided attention is the main mechanic</li>
+              <li>Combo ranks from D to SSS, each adding its own music layer</li>
+              <li>A space backdrop that keeps changing, with a day and night cycle</li>
+              <li>A world that turns red when you push your luck</li>
+            </ul>
+          </div>
+          <p class="made">Made in Unity with AI-assisted code. The game and video contain flashing lights, screen shake and rapidly changing colors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANTIVIRUN -->
+    <section class="game virus" id="antivirun">
+      <div class="scene fade clouds" aria-hidden="true">
+        <canvas id="clouds"></canvas>
+        <svg class="hills" viewBox="0 0 1200 560" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd24a"/><stop offset="1" stop-color="#4f9e2a"/></linearGradient>
+            <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc433"/><stop offset="1" stop-color="#2f7d1f"/></linearGradient>
+          </defs>
+          <path fill="url(#far)" d="M0 210C190 120 360 90 560 150S930 270 1200 110V560H0Z"/>
+          <path fill="url(#near)" d="M0 330C260 250 470 390 720 350S1050 230 1200 280V560H0Z"/>
+        </svg>
+        <div class="lines"></div>
+      </div>
+      <div class="panel error" style="left:4%;top:60px" aria-hidden="true"><div class="bar">Error <i>×</i></div><p>A virus is running. You should too.</p></div>
+      <div class="panel error" style="right:5%;top:20px" aria-hidden="true"><div class="bar">Error <i>×</i></div><p>Legs not responding.</p></div>
+      <div class="content">
+        <div class="panel">
+          <div class="bar">antivirun.exe <i aria-hidden="true">×</i></div>
+          <div class="top">
+            <img src="https://img.itch.zone/aW1nLzMzNDY1NzkzLnBuZw==/original/861hWg.png" alt="ANTIVIRUN cover: a glitched white figure running across a green field">
+            <div>
+              <h2>ANTIVIRUN</h2>
+              <p class="kind">First-person endless runner</p>
+              <p>Run through a dreamy, broken old computer. Switch lanes, jump and slide past walls of errors, and shoot the viruses floating in your way.</p>
+              <div class="buttons"><a href="https://nisancigdem.itch.io/antivirun">Play in browser</a></div>
+            </div>
+          </div>
+        </div>
+        <!-- ANTIVIRUN VIDEO GOES HERE -->
+        <div class="panel">
+          <div class="bar">about.txt <i aria-hidden="true">×</i></div>
+          <div class="details">
+            <div>
+              <h3>How it plays</h3>
+              <p>You run on three lanes over endless green hills, and the longer you survive, the faster you go. One hand aims and shoots while your feet deal with the obstacles.</p>
+              <p>Kills, near misses and clean running all raise the score multiplier, so careful and risky players both have a way to build a combo.</p>
+            </div>
+            <div>
+              <h3>Design highlights</h3>
+              <ul>
+                <li>Parkour and point-and-click shooting at the same time</li>
+                <li>Five power-ups you shoot to collect: Heal, Shield, Slow-Mo, Rapid Fire and Score Boost</li>
+                <li>Vaporwave and dreamcore visuals with an old CRT look</li>
+              </ul>
+            </div>
+            <p class="made">Made in Unity 6 with AI-assisted code. Controls: A and D to change lane, Space to jump, S to slide, mouse to aim and shoot, R to reload.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="game highway">
-      <div class="wrap">
-        <a class="cover" href="https://nisancigdem.itch.io/highway-hypnosis"><img src="https://img.itch.zone/aW1nLzMyODYxNTAyLmpwZw==/original/jBSYlM.jpg" alt="Highway Hypnosis: a car on a winding road between two reaching hands"></a>
-        <div>
-          <h2>Highway Hypnosis</h2>
-          <p class="facts">Arcade driving, Unity</p>
-          <p>Dodge traffic across five lanes while solving patterns on a phone to refuel. Close dodges build your combo rank, and every glance at the phone takes your eyes off the road.</p>
-          <p>Contains flashing lights and screen shake.</p>
-          <div class="links">
-            <a href="https://nisancigdem.itch.io/highway-hypnosis">Play in browser</a>
-            <a href="https://www.youtube.com/watch?v=K_vxu2PO0PM">Watch video</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="game virus">
-      <div class="wrap">
-        <a class="cover" href="https://nisancigdem.itch.io/antivirun"><img src="https://img.itch.zone/aW1nLzMzNDY1NzkzLnBuZw==/original/861hWg.png" alt="ANTIVIRUN: a glitched white figure running across a green field"></a>
-        <div>
-          <h2>ANTIVIRUN</h2>
-          <p class="facts">First-person endless runner, Unity 6</p>
-          <p>Run through a dreamy, broken old computer. Jump and slide past obstacles, shoot viruses and collect power-ups while your speed keeps rising.</p>
-          <div class="links">
-            <a href="https://nisancigdem.itch.io/antivirun">Play in browser</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <a href="music.html">Listen to my music</a>
-      <a href="https://nisancigdem.itch.io">itch.io</a>
-      <a href="https://github.com/nisanCigdem">GitHub</a>
-    </div>
+    <a href="music.html">Music</a>
+    <a href="https://nisancigdem.itch.io">itch.io</a>
+    <a href="https://github.com/nisanCigdem">GitHub</a>
   </footer>
 
   <script>
-    const SIZE = 6;
-    const BOMBS = 5;
-    const field = document.getElementById("field");
-    const message = document.getElementById("message");
-    let tiles = [];
-    let bombs = null;
-    let over = false;
-
-    function neighbors(i) {
-      const row = Math.floor(i / SIZE), col = i % SIZE, list = [];
-      for (let r = row - 1; r <= row + 1; r++) {
-        for (let c = col - 1; c <= col + 1; c++) {
-          if (r >= 0 && r < SIZE && c >= 0 && c < SIZE && (r !== row || c !== col)) list.push(r * SIZE + c);
+    // ---------- Shared helpers ----------
+    function hash(x, y) {
+      let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+      n = Math.imul(n ^ (n >>> 13), 1274126177);
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+    }
+    function noise(x, y) {
+      const xi = Math.floor(x), yi = Math.floor(y);
+      let u = x - xi, v = y - yi;
+      u = u * u * (3 - 2 * u);
+      v = v * v * (3 - 2 * v);
+      const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function cloud(x, y) {
+      return noise(x, y) * .5 + noise(x * 2.1, y * 2.1) * .27 + noise(x * 4.3, y * 4.3) * .15 + noise(x * 8.7, y * 8.7) * .08;
+    }
+    // Turns a list of colors into a smooth 256-step palette.
+    function palette(colors) {
+      const out = [];
+      for (let i = 0; i < 256; i++) {
+        const p = i / 255 * (colors.length - 1), k = Math.min(Math.floor(p), colors.length - 2), f = p - k;
+        out.push([0, 1, 2].map(n => {
+          const from = parseInt(colors[k].substr(1 + n * 2, 2), 16), to = parseInt(colors[k + 1].substr(1 + n * 2, 2), 16);
+          return from + (to - from) * f;
+        }));
+      }
+      return out;
+    }
+    // Paints a canvas pixel by pixel. "size" is how big one pixel looks on screen.
+    function paint(id, size, color) {
+      const canvas = document.getElementById(id), box = canvas.parentElement;
+      const w = canvas.width = Math.ceil(box.clientWidth / size), h = canvas.height = Math.ceil(box.clientHeight / size);
+      const ctx = canvas.getContext("2d"), image = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const c = color(x * size, y * size, w * size, h * size);
+          if (!c) continue;
+          const i = (y * w + x) * 4;
+          image.data[i] = c[0]; image.data[i + 1] = c[1]; image.data[i + 2] = c[2];
+          image.data[i + 3] = c.length > 3 ? c[3] : 255;
         }
       }
-      return list;
+      ctx.putImageData(image, 0, 0);
     }
 
-    // Bombs are placed after the first click, so the first tile is always safe.
-    function placeBombs(first) {
-      bombs = new Set();
-      while (bombs.size < BOMBS) {
-        const i = Math.floor(Math.random() * SIZE * SIZE);
-        if (i !== first) bombs.add(i);
+    // ---------- Ms. Boom: sunset sky and minefield ----------
+    const sunset = palette(["#1b0a30", "#35134f", "#5b1f63", "#8f2a5e", "#cf3a45", "#f0702c", "#f9b43a"]);
+    const teal = [38, 128, 160];
+
+    function drawSky() {
+      paint("sky", 6, (x, y) => {
+        const n = cloud(x / 420 + 3, y / 150), warm = Math.min(1, y / 900);
+        const c = sunset[Math.max(0, Math.min(255, Math.round((n * 1.75 - .42) * 255 * (.12 + .88 * warm))))];
+        const t = Math.max(0, Math.min(.75, (cloud(x / 500 + 40, y / 300 + 9) - .52) * 5)) * warm;
+        return c.map((v, i) => v + (teal[i] - v) * t);
+      });
+    }
+
+    function tileType(col, row, cols) {
+      const turn = 5, left = Math.floor(cols * .18), right = Math.floor(cols * .82);
+      if ((row < turn && col === right) || (row === turn && col >= left && col <= right) || (row > turn && col === left)) return "bridge";
+      const r = hash(col + 11, row + 5);
+      return r < .13 ? "bomb" : r < .21 ? "rock" : r < .26 ? "dug" : "grass";
+    }
+
+    function drawGrass() {
+      const cols = innerWidth < 800 ? 5 : 11;
+      paint("grass", 3, (x, y, w, h) => {
+        const top = 500, bottom = h - 330, v = (y - top) / (bottom - top);
+        if (v < 0 || y > bottom + 22) return null;
+        const vv = Math.min(v, 1), half = w * (.36 + .2 * vv), u = (x - w / 2 + half) / (2 * half);
+        if (u < 0 || u > 1) return null;
+        const g = hash(x, y);
+        if (y > bottom) return [38 + g * 14, 74 + g * 18, 24];          // front edge of the field
+        const cx = u * cols, tile = 2 * half / cols;
+        const rows = Math.round((bottom - top) / (w * .92 / cols * .74));
+        const cy = rows * vv / (1.35 - .35 * vv);                       // rows get taller towards the viewer
+        const col = Math.min(Math.floor(cx), cols - 1), row = Math.floor(cy), a = cx - col, b = cy - row;
+        const type = tileType(col, row, cols), line = 3 / tile;
+        if (type !== "bridge" && (a < line || b < line * 1.3)) return [34, 74, 20];
+        if (type === "bridge") {
+          const plank = (b * 5) % 1, k = .8 + .28 * noise(x / 26, y / 3) + (g - .5) * .1;
+          return plank < .1 || a < line ? [62, 32, 20] : [158 * k, 92 * k, 54 * k];
+        }
+        if (type === "rock") { const k = 92 + 78 * cloud(x / 32, y / 24) + g * 22; return [k * 1.03, k, k * .95]; }
+        if (type === "dug") { const k = .65 + .6 * cloud(x / 26, y / 20); return [118 * k, 24 * k, 30 * k]; }
+        if (type === "bomb") {
+          const dx = a - .5, dy = b - .55, d = Math.hypot(dx, dy);
+          if (Math.hypot(dx + .1, dy + .11) < .055) return [236, 236, 240];
+          if (d < .27) { const k = 20 + 46 * Math.max(0, .3 - Math.hypot(dx + .08, dy + .09)) / .3; return [k, k, k + 5]; }
+          if (Math.abs(dx - .02) < .07 && dy > -.35 && dy < -.2) return [52, 50, 56];
+          if (Math.hypot(dx - .12, dy + .4) < .06) return [255, 196, 60];
+          if (Math.abs(dy + .36 + (dx - .02) * .25) < .025 && dx > 0 && dx < .12) return [216, 180, 130];
+          if (Math.hypot(dx - .03, (dy - .24) * 2) < .27) return [40, 82, 24];
+        }
+        const k = .74 + g * .42;
+        return [96 * k, 172 * k, 54 * k];
+      });
+    }
+
+    // ---------- Highway Hypnosis: slow hypnotic spiral ----------
+    const trip = palette(["#17051a", "#3a0a2c", "#7d1440", "#c9275a", "#f2583f", "#8a1f8f", "#3a1290", "#17051a"]);
+    let tripMap = null, tripVisible = false, lastFrame = 0;
+
+    function setupTrip() {
+      const canvas = document.getElementById("trip"), box = canvas.parentElement;
+      const w = canvas.width = Math.ceil(box.clientWidth / 7), h = canvas.height = Math.ceil(box.clientHeight / 7);
+      const map = new Float32Array(w * h), light = new Float32Array(w * h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const warp = noise(x / 34, y / 34) * 26, dx = x - w / 2 + warp - 13, dy = y - h * .3 + warp - 13;
+          map[y * w + x] = Math.hypot(dx, dy) / 46 + Math.atan2(dy, dx) / Math.PI + noise(x / 20 + 50, y / 20) * .5;
+          light[y * w + x] = hash(x + 7, y + 3) > .996 ? 2.2 : .62 + hash(x, y) * .16;
+        }
       }
+      tripMap = { ctx: canvas.getContext("2d"), image: canvas.getContext("2d").createImageData(w, h), map, light };
+      drawTrip(0);
     }
 
-    function label(i, text) {
-      tiles[i].setAttribute("aria-label", "Row " + (Math.floor(i / SIZE) + 1) + ", column " + (i % SIZE + 1) + ", " + text);
-    }
-
-    function open(i) {
-      if (over || tiles[i].classList.contains("open")) return;
-      if (!bombs) placeBombs(i);
-      if (bombs.has(i)) {
-        over = true;
-        bombs.forEach(b => {
-          tiles[b].classList.add("bomb");
-          tiles[b].textContent = "●";
-          label(b, "bomb");
-        });
-        message.textContent = "Boom!";
-        return;
+    function drawTrip(time) {
+      const { ctx, image, map, light } = tripMap, data = image.data, shift = time / 9000;
+      for (let i = 0; i < map.length; i++) {
+        const p = map[i] - shift, c = trip[Math.floor((p - Math.floor(p)) * 255)], k = light[i];
+        data[i * 4] = c[0] * k; data[i * 4 + 1] = c[1] * k; data[i * 4 + 2] = c[2] * k; data[i * 4 + 3] = 255;
       }
-      const count = neighbors(i).filter(n => bombs.has(n)).length;
-      tiles[i].classList.add("open");
-      tiles[i].textContent = count || "";
-      label(i, count + " bombs nearby");
-      if (count === 0) neighbors(i).forEach(open);
-      if (!over && tiles.filter(t => t.classList.contains("open")).length === SIZE * SIZE - BOMBS) {
-        over = true;
-        message.textContent = "Field cleared!";
-      }
+      ctx.putImageData(image, 0, 0);
     }
 
-    function start() {
-      field.textContent = "";
-      tiles = [];
-      bombs = null;
-      over = false;
-      message.textContent = "Five bombs. Open the rest.";
-      for (let i = 0; i < SIZE * SIZE; i++) {
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.addEventListener("click", () => open(i));
-        field.appendChild(tile);
-        tiles.push(tile);
-        label(i, "closed");
-      }
+    function animate(time) {
+      if (tripVisible && time - lastFrame > 60) { lastFrame = time; drawTrip(time); }
+      requestAnimationFrame(animate);
     }
 
-    document.getElementById("restart").addEventListener("click", start);
-    start();
+    // ---------- ANTIVIRUN: clouds ----------
+    function drawClouds() {
+      paint("clouds", 4, (x, y, w, h) => {
+        const n = cloud(x / 380 + 8, y / 170 + 2), a = Math.max(0, Math.min(1, (n - .5) * 4.6)) * Math.min(1, (h - y) / 700);
+        return a > 0 ? [255, 255, 255, a * 235] : null;
+      });
+    }
+
+    // ---------- Start ----------
+    function drawAll() { drawSky(); drawGrass(); setupTrip(); drawClouds(); }
+    let lastWidth = innerWidth, timer;
+    addEventListener("load", drawAll);
+    addEventListener("resize", () => {
+      if (innerWidth === lastWidth) return;
+      lastWidth = innerWidth;
+      clearTimeout(timer);
+      timer = setTimeout(drawAll, 250);
+    });
+    drawAll();
+    new IntersectionObserver(e => { tripVisible = e[0].isIntersecting; }).observe(document.getElementById("trip"));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(animate);
   </script>
 
 </body>
