@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nisan Çiğdem Yıldız | Game Designer</title>
+  <meta name="description" content="Game design portfolio of Nisan Çiğdem Yıldız: Ms. Boom, Highway Hypnosis and ANTIVIRUN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Work Sans", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #fbeee4;
+      background: #240c2e;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+    .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+
+    /* Top menu */
+    nav { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 24px 0; }
+    nav a { font-weight: 600; text-decoration: none; padding: 4px 0; border-bottom: 3px solid transparent; }
+    nav a:hover, nav a[aria-current] { border-color: #ffd84d; }
+
+    /* Intro and minefield */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 312px;
+      gap: 56px;
+      align-items: center;
+      padding: 48px 0 88px;
+    }
+    h1, h2 { font-family: "Pixelify Sans", system-ui, sans-serif; line-height: 1.05; margin: 0; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
+    .hero p { max-width: 32em; margin: 20px 0 0; }
+    .field { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .field button {
+      aspect-ratio: 1;
+      padding: 0;
+      font: 600 1.35rem "Pixelify Sans", system-ui, sans-serif;
+      color: #240c2e;
+      background: #14b4f0;
+      border: 0;
+      border-bottom: 5px solid #0b78b8;
+      cursor: pointer;
+    }
+    .field button:hover { background: #55cdf8; }
+    .field button.open { background: #fbeee4; border-bottom-color: #fbeee4; cursor: default; }
+    .field button.bomb { background: #ff5a5f; border-bottom-color: #ff5a5f; }
+    .status { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: .95rem; }
+    .status button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+    /* Games: each one uses colors from its own cover */
+    .game { background: var(--back); color: var(--ink); }
+    .game .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 72px 0;
+    }
+    .game:nth-of-type(even) .cover { order: 2; }
+    .boom { --back: #14b4f0; --ink: #240c2e; --button: #240c2e; --button-text: #ffffff; }
+    .highway { --back: #4a0f22; --ink: #ffe9e2; --button: #ff7566; --button-text: #2c0713; }
+    .virus { --back: #58c22e; --ink: #0c2408; --button: #0c2408; --button-text: #ffffff; }
+    .cover { display: block; border: 6px solid var(--ink); }
+    .cover img { display: block; width: 100%; height: auto; }
+    h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+    .facts { font-weight: 600; margin: 10px 0 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .links a {
+      padding: 10px 20px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 3px solid var(--button);
+    }
+    .links a:first-child { background: var(--button); color: var(--button-text); }
+    .links a:hover { text-decoration: underline; }
+
+    footer { padding: 48px 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+    @media (max-width: 800px) {
+      .hero, .game .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .hero { padding: 24px 0 64px; }
+      .game .wrap { padding: 48px 0; }
+      .game:nth-of-type(even) .cover { order: 0; }
+      .play { max-width: 312px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <nav aria-label="Main menu">
+      <a href="index.html" aria-current="page">Games</a>
+      <a href="music.html">Music</a>
+      <a href="https://nisancigdem.itch.io">itch.io</a>
+      <a href="https://github.com/nisanCigdem">GitHub</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Nisan Çiğdem Yıldız</h1>
+        <p>I design and build games in Unity. I'm a Digital Game Design student at Istanbul Bilgi University, with a minor in Computer Science.</p>
+      </div>
+      <div class="play">
+        <div class="field" id="field" role="group" aria-label="Small minefield game"></div>
+        <div class="status">
+          <span id="message" role="status">Five bombs. Open the rest.</span>
+          <button type="button" id="restart">Restart</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="game boom">
+      <div class="wrap">
+        <a class="cover" href="https://nisancigdem.itch.io/msboom"><img src="https://img.itch.zone/aW1nLzI5NzM4MTcwLnBuZw==/original/W%2BsTFq.png" alt="Ms. Boom: pixel portrait of a woman in sunglasses next to a black bomb"></a>
+        <div>
+          <h2>Ms. Boom</h2>
+          <p class="facts">Tactical puzzle, Unity 6, solo project</p>
+          <p>Guide a VIP through a minefield on a limited gold budget. Soldiers and specialists help you find and defuse bombs, but playing safe always has a price. 12 levels, with a step-by-step guided tutorial.</p>
+          <div class="links">
+            <a href="https://nisancigdem.itch.io/msboom">Play in browser</a>
+            <a href="https://www.youtube.com/watch?v=l960nnNQ7g0">Watch video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game highway">
+      <div class="wrap">
+        <a class="cover" href="https://nisancigdem.itch.io/highway-hypnosis"><img src="https://img.itch.zone/aW1nLzMyODYxNTAyLmpwZw==/original/jBSYlM.jpg" alt="Highway Hypnosis: a car on a winding road between two reaching hands"></a>
+        <div>
+          <h2>Highway Hypnosis</h2>
+          <p class="facts">Arcade driving, Unity</p>
+          <p>Dodge traffic across five lanes while solving patterns on a phone to refuel. Close dodges build your combo rank, and every glance at the phone takes your eyes off the road.</p>
+          <p>Contains flashing lights and screen shake.</p>
+          <div class="links">
+            <a href="https://nisancigdem.itch.io/highway-hypnosis">Play in browser</a>
+            <a href="https://www.youtube.com/watch?v=K_vxu2PO0PM">Watch video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game virus">
+      <div class="wrap">
+        <a class="cover" href="https://nisancigdem.itch.io/antivirun"><img src="https://img.itch.zone/aW1nLzMzNDY1NzkzLnBuZw==/original/861hWg.png" alt="ANTIVIRUN: a glitched white figure running across a green field"></a>
+        <div>
+          <h2>ANTIVIRUN</h2>
+          <p class="facts">First-person endless runner, Unity 6</p>
+          <p>Run through a dreamy, broken old computer. Jump and slide past obstacles, shoot viruses and collect power-ups while your speed keeps rising.</p>
+          <div class="links">
+            <a href="https://nisancigdem.itch.io/antivirun">Play in browser</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="music.html">Listen to my music</a>
+      <a href="https://nisancigdem.itch.io">itch.io</a>
+      <a href="https://github.com/nisanCigdem">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const SIZE = 6;
+    const BOMBS = 5;
+    const field = document.getElementById("field");
+    const message = document.getElementById("message");
+    let tiles = [];
+    let bombs = null;
+    let over = false;
+
+    function neighbors(i) {
+      const row = Math.floor(i / SIZE), col = i % SIZE, list = [];
+      for (let r = row - 1; r <= row + 1; r++) {
+        for (let c = col - 1; c <= col + 1; c++) {
+          if (r >= 0 && r < SIZE && c >= 0 && c < SIZE && (r !== row || c !== col)) list.push(r * SIZE + c);
+        }
+      }
+      return list;
+    }
+
+    // Bombs are placed after the first click, so the first tile is always safe.
+    function placeBombs(first) {
+      bombs = new Set();
+      while (bombs.size < BOMBS) {
+        const i = Math.floor(Math.random() * SIZE * SIZE);
+        if (i !== first) bombs.add(i);
+      }
+    }
+
+    function label(i, text) {
+      tiles[i].setAttribute("aria-label", "Row " + (Math.floor(i / SIZE) + 1) + ", column " + (i % SIZE + 1) + ", " + text);
+    }
+
+    function open(i) {
+      if (over || tiles[i].classList.contains("open")) return;
+      if (!bombs) placeBombs(i);
+      if (bombs.has(i)) {
+        over = true;
+        bombs.forEach(b => {
+          tiles[b].classList.add("bomb");
+          tiles[b].textContent = "●";
+          label(b, "bomb");
+        });
+        message.textContent = "Boom!";
+        return;
+      }
+      const count = neighbors(i).filter(n => bombs.has(n)).length;
+      tiles[i].classList.add("open");
+      tiles[i].textContent = count || "";
+      label(i, count + " bombs nearby");
+      if (count === 0) neighbors(i).forEach(open);
+      if (!over && tiles.filter(t => t.classList.contains("open")).length === SIZE * SIZE - BOMBS) {
+        over = true;
+        message.textContent = "Field cleared!";
+      }
+    }
+
+    function start() {
+      field.textContent = "";
+      tiles = [];
+      bombs = null;
+      over = false;
+      message.textContent = "Five bombs. Open the rest.";
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.addEventListener("click", () => open(i));
+        field.appendChild(tile);
+        tiles.push(tile);
+        label(i, "closed");
+      }
+    }
+
+    document.getElementById("restart").addEventListener("click", start);
+    start();
+  </script>
+
+</body>
+</html>
